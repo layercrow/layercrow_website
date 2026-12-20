@@ -318,3 +318,13 @@ export function MailIcon({ className = "", size = 20, ...props }) {
   );
 }
 
+export function DownloadIcon({ className = "", size = 20, ...props }) {
+  return (
+    <svg width={size} height={size} className={className} {...defaultProps} {...props}>
+      <path d="M12 3V15" />
+      <path d="M7 10L12 15L17 10" />
+      <path d="M4 17V19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19V17" />
+    </svg>
+  );
+}
+

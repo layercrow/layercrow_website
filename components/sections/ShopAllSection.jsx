@@ -11,7 +11,11 @@ import {
 
 export function ShopAllSection({ products, onQuickView }) {
   return (
-    <section id="shop" className="py-20 sm:py-28 bg-[#FAF9F6]">
+    <section
+      id="shop"
+      style={{ backgroundColor: "#F2EFE9" }}
+      className="py-20 sm:py-28 bg-[#F2EFE9]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">

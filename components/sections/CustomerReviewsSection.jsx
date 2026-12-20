@@ -6,7 +6,11 @@ import { QuoteIcon, CheckCircleIcon } from "@/components/icons/hugeicons";
 
 export function CustomerReviewsSection() {
   return (
-    <section id="reviews" className="py-20 sm:py-28 bg-white border-b border-[#EAE8E2]">
+    <section
+      id="reviews"
+      style={{ backgroundColor: "#F2EFE9" }}
+      className="py-20 sm:py-28 bg-[#F2EFE9] border-b border-[#E3DFD7]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-2xl mb-14">
@@ -24,7 +28,7 @@ export function CustomerReviewsSection() {
           {TESTIMONIALS.map((review) => (
             <div
               key={review.id}
-              className="flex flex-col justify-between rounded-3xl bg-[#FAF9F6] border border-[#E8E7E2] p-8 hover:border-[#7040D8]/40 hover:shadow-md transition-all duration-300"
+              className="flex flex-col justify-between rounded-3xl bg-white border border-[#E3DFD7] p-8 hover:border-[#7040D8]/40 hover:shadow-md transition-all duration-300"
             >
               <div>
                 <div className="text-[#7040D8]/40 mb-4">

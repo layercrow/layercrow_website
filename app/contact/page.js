@@ -11,7 +11,10 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#111111] flex flex-col selection:bg-[#7040D8]/15 selection:text-[#7040D8]">
+    <div
+      style={{ backgroundColor: "#F2EFE9" }}
+      className="min-h-screen bg-[#F2EFE9] text-[#111111] flex flex-col selection:bg-[#7040D8]/15 selection:text-[#7040D8]"
+    >
       <Navbar />
 
       <main className="flex-1 py-12 sm:py-20 pb-28 lg:pb-24">

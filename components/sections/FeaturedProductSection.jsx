@@ -12,11 +12,15 @@ import {
 
 export function FeaturedProductSection({ onShopClick }) {
   return (
-    <section id="about" className="py-20 sm:py-28 bg-white border-y border-[#EAE8E2] overflow-hidden">
+    <section
+      id="about"
+      style={{ backgroundColor: "#F2EFE9" }}
+      className="py-20 sm:py-28 bg-[#F2EFE9] border-y border-[#E3DFD7] overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#FAF9F6] border border-[#EAE8E2] px-3.5 py-1 text-xs font-semibold text-[#7040D8] mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#E3DFD7] px-3.5 py-1 text-xs font-semibold text-[#7040D8] mb-4">
             <span className="size-1.5 rounded-full bg-[#7040D8]" />
             <span>The LayerCrow Atelier</span>
           </div>
@@ -60,7 +64,7 @@ export function FeaturedProductSection({ onShopClick }) {
           </div>
 
           {/* Card 2: 100% Plant Biopolymers (4 cols) */}
-          <div className="md:col-span-4 rounded-3xl bg-[#FAF9F6] border border-[#EAE8E2] p-7 sm:p-8 flex flex-col justify-between text-left hover:border-[#7040D8]/40 transition-colors">
+          <div className="md:col-span-4 rounded-3xl bg-white border border-[#E3DFD7] p-7 sm:p-8 flex flex-col justify-between text-left hover:border-[#7040D8]/40 transition-colors">
             <div>
               <div className="size-11 rounded-2xl bg-[#F2ECFD] text-[#7040D8] flex items-center justify-center font-bold mb-5">
                 <LeafIcon size={22} />
@@ -83,7 +87,7 @@ export function FeaturedProductSection({ onShopClick }) {
           </div>
 
           {/* Card 3: Parametric & Minimal Surfaces (4 cols) */}
-          <div className="md:col-span-4 rounded-3xl bg-[#FAF9F6] border border-[#EAE8E2] p-7 sm:p-8 flex flex-col justify-between text-left hover:border-[#7040D8]/40 transition-colors">
+          <div className="md:col-span-4 rounded-3xl bg-white border border-[#E3DFD7] p-7 sm:p-8 flex flex-col justify-between text-left hover:border-[#7040D8]/40 transition-colors">
             <div>
               <div className="size-11 rounded-2xl bg-[#F2ECFD] text-[#7040D8] flex items-center justify-center font-bold mb-5">
                 <LayersIcon size={22} />
@@ -106,7 +110,7 @@ export function FeaturedProductSection({ onShopClick }) {
           </div>
 
           {/* Card 4: Zero Waste On-Demand Fabrication (4 cols) */}
-          <div className="md:col-span-4 rounded-3xl bg-[#FAF9F6] border border-[#EAE8E2] p-7 sm:p-8 flex flex-col justify-between text-left hover:border-[#7040D8]/40 transition-colors">
+          <div className="md:col-span-4 rounded-3xl bg-white border border-[#E3DFD7] p-7 sm:p-8 flex flex-col justify-between text-left hover:border-[#7040D8]/40 transition-colors">
             <div>
               <div className="size-11 rounded-2xl bg-[#F2ECFD] text-[#7040D8] flex items-center justify-center font-bold mb-5">
                 <SparklesIcon size={22} />

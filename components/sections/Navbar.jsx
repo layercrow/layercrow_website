@@ -3,7 +3,10 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SearchIcon, HomeIcon, LampIcon, SparklesIcon, MailIcon, InstagramIcon } from "@/components/icons/hugeicons";
+import { SearchIcon, HomeIcon, LampIcon, ShoppingBagIcon, SparklesIcon, MailIcon, InstagramIcon, DownloadIcon } from "@/components/icons/hugeicons";
+
+const CATALOG_PDF_URL = "/Latest%20Product%20catalog%20LayerCrow%20Lamps_compressed.pdf";
+const CATALOG_DOWNLOAD_NAME = "LayerCrow-Product-Catalog.pdf";
 
 export function Navbar({ onSearchClick }) {
   const pathname = usePathname();
@@ -88,12 +91,25 @@ export function Navbar({ onSearchClick }) {
     }
   };
 
-  // Exactly 4 links
+  // Desktop navbar links (4 links)
   const navLinks = [
     { label: "Home", href: "/", icon: HomeIcon },
     { label: "Shop All", href: "/#shop", icon: LampIcon },
     { label: "About us", href: "/#about", icon: SparklesIcon },
     { label: "Contact Us", href: "/contact", icon: MailIcon },
+  ];
+
+  // Mobile dock items (About us replaced with Catalog PDF download, Shop uses ShoppingBagIcon)
+  const mobileDockLinks = [
+    { label: "Home", href: "/", icon: HomeIcon, isDownload: false },
+    { label: "Shop All", href: "/#shop", icon: ShoppingBagIcon, isDownload: false },
+    {
+      label: "Catalog",
+      href: CATALOG_PDF_URL,
+      icon: DownloadIcon,
+      isDownload: true,
+    },
+    { label: "Contact Us", href: "/contact", icon: MailIcon, isDownload: false },
   ];
 
   return (
@@ -184,45 +200,83 @@ export function Navbar({ onSearchClick }) {
         </div>
       </header>
 
+      {/* Desktop Floating Catalog Download Button (Bottom Right) */}
+      <a
+        href={CATALOG_PDF_URL}
+        download={CATALOG_DOWNLOAD_NAME}
+        style={{
+          bottom: "1.5rem",
+          right: "1.5rem",
+          backgroundColor: "#7040D8",
+          color: "#FFFFFF",
+          border: "1px solid rgba(255, 255, 255, 0.22)",
+          borderRadius: "9999px",
+          padding: "0.8rem 1.25rem",
+          boxShadow: "0 14px 30px -8px rgba(112, 64, 216, 0.5), 0 4px 12px rgba(17, 17, 17, 0.18)",
+        }}
+        className="fixed z-40 hidden lg:flex items-center gap-2.5 text-sm font-semibold tracking-wide transition-all duration-200 hover:scale-105 hover:opacity-95 active:scale-95"
+        aria-label="Download Product Catalog PDF"
+        title="Download LayerCrow Product Catalog (PDF)"
+      >
+        <DownloadIcon size={18} />
+        <span>Download Catalog</span>
+      </a>
+
       {/* Mobile Floating Glassmorphism Dock */}
       <nav
         aria-label="Mobile Navigation Dock"
         className="fixed bottom-5 inset-x-0 z-40 flex justify-center pointer-events-none lg:hidden px-4 pb-[env(safe-area-inset-bottom,0px)]"
       >
-        <div className="pointer-events-auto w-full max-w-sm sm:max-w-md grid grid-cols-4 items-center gap-1.5 rounded-full bg-black/60 backdrop-blur-2xl border border-white/15 p-1.5 shadow-[0_20px_45px_-10px_rgba(0,0,0,0.5),0_0_1px_1px_rgba(255,255,255,0.08)_inset]">
-          {navLinks.map((item) => {
+        <div className="pointer-events-auto w-full max-w-sm sm:max-w-md flex items-center justify-between gap-2 rounded-full bg-black/60 backdrop-blur-2xl border border-white/15 px-2.5 py-2 shadow-[0_20px_45px_-10px_rgba(0,0,0,0.5),0_0_1px_1px_rgba(255,255,255,0.08)_inset]">
+          {mobileDockLinks.map((item) => {
             const Icon = item.icon;
-            const isActive = activeSection === item.label;
+            const isActive = !item.isDownload && activeSection === item.label;
+            const itemClasses = `relative flex flex-row items-center justify-center gap-2 rounded-full transition-all duration-200 active:scale-95 ${
+              isActive
+                ? "bg-[#FAF9F6] text-[#7040D8] px-4 py-2.5 shadow-md shadow-black/20"
+                : "text-white hover:bg-white/10 p-2.5"
+            }`;
+
+            if (item.isDownload) {
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  download={CATALOG_DOWNLOAD_NAME}
+                  className={itemClasses}
+                  style={{ color: "#FFFFFF" }}
+                  title="Download Product Catalog (PDF)"
+                  aria-label="Download Product Catalog PDF"
+                >
+                  <Icon
+                    size={20}
+                    strokeWidth={1.8}
+                    className="shrink-0"
+                  />
+                </a>
+              );
+            }
+
             return (
               <Link
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href, item.label)}
-                className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all duration-200 active:scale-95 ${
-                  isActive
-                    ? "bg-[#FAF9F6] text-[#7040D8] shadow-md shadow-black/20"
-                    : "text-white/60 hover:text-white hover:bg-white/10"
-                }`}
+                className={itemClasses}
+                style={{ color: isActive ? "#7040D8" : "#FFFFFF" }}
                 title={item.label}
                 aria-label={item.label}
               >
                 <Icon
-                  size={19}
-                  className={`transition-transform duration-200 ${
-                    isActive
-                      ? "stroke-[2.2] scale-105 text-[#7040D8]"
-                      : "stroke-[1.5]"
-                  }`}
+                  size={20}
+                  strokeWidth={isActive ? 2.1 : 1.8}
+                  className="shrink-0"
                 />
-                <span
-                  className={`text-[10px] tracking-tight mt-1 whitespace-nowrap transition-colors ${
-                    isActive
-                      ? "font-bold text-[#7040D8]"
-                      : "font-medium text-white/70"
-                  }`}
-                >
-                  {item.label}
-                </span>
+                {isActive && (
+                  <span className="text-xs font-bold tracking-tight whitespace-nowrap text-[#7040D8]">
+                    {item.label}
+                  </span>
+                )}
               </Link>
             );
           })}

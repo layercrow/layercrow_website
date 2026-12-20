@@ -22,7 +22,10 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#111111] flex flex-col selection:bg-[#7040D8]/15 selection:text-[#7040D8]">
+    <div
+      style={{ backgroundColor: "#F2EFE9" }}
+      className="min-h-screen bg-[#F2EFE9] text-[#111111] flex flex-col selection:bg-[#7040D8]/15 selection:text-[#7040D8]"
+    >
       {/* Navigation Bar */}
       <Navbar onSearchClick={() => setSearchModalOpen(true)} />
 

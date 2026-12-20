@@ -15,7 +15,10 @@ export function HeroSection({ onShopClick }) {
   const [kelvin, setKelvin] = useState("2700K"); // "2200K" | "2700K" | "3500K"
 
   return (
-    <section className="relative pt-6 pb-16 sm:pt-10 sm:pb-24 lg:pt-12 lg:pb-28 bg-[#FAF9F6]">
+    <section
+      style={{ backgroundColor: "#F2EFE9" }}
+      className="relative pt-6 pb-16 sm:pt-10 sm:pb-24 lg:pt-12 lg:pb-28 bg-[#F2EFE9]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 1. Minimal Centered Editorial Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
