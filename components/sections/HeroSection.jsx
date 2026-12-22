@@ -7,7 +7,6 @@ import {
   SparklesIcon,
   LayersIcon,
   LeafIcon,
-  MailIcon,
   SunIcon,
 } from "@/components/icons/hugeicons";
 
@@ -53,14 +52,14 @@ export function HeroSection({ onShopClick }) {
               className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-103"
             />
 
-            {/* Subtle Gradient Veil reactive to Kelvin selection */}
+            {/* Subtle Ambient Tint reactive to Kelvin selection */}
             <div
-              className={`absolute inset-0 transition-all duration-700 ${
+              className={`absolute inset-0 pointer-events-none transition-all duration-700 ${
                 kelvin === "2200K"
-                  ? "bg-gradient-to-t from-black/80 via-amber-950/15 to-transparent"
+                  ? "bg-amber-500/10"
                   : kelvin === "2700K"
-                  ? "bg-gradient-to-t from-black/70 via-black/10 to-transparent"
-                  : "bg-gradient-to-t from-black/65 via-[#7040D8]/10 to-transparent"
+                  ? "bg-transparent"
+                  : "bg-[#7040D8]/10"
               }`}
             />
 
@@ -70,42 +69,6 @@ export function HeroSection({ onShopClick }) {
                 <SparklesIcon size={13} className="text-[#7040D8]" />
                 Full Collection
               </span>
-            </div>
-
-            {/* Bottom Content Overlay */}
-            <div
-              style={{
-                backgroundColor: "rgba(0, 0, 0, 0.58)",
-                backdropFilter: "blur(12px)",
-                WebkitBackdropFilter: "blur(12px)",
-                border: "1px solid rgba(255, 255, 255, 0.16)",
-                borderRadius: "1rem",
-                padding: "1rem 1.25rem",
-              }}
-              className="relative z-10 text-left text-white mt-auto"
-            >
-              <span className="text-xs font-medium text-white/80 uppercase tracking-wider block mb-1">
-                LayerCrow Studio • 8 Sculptural Designs
-              </span>
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-1">
-                    Warm Sculptural Lamps
-                  </h2>
-                  <p className="text-xs sm:text-sm text-white/85 max-w-md">
-                    Hand-finished 3D-printed ambient pieces from ₹549 to ₹999.
-                  </p>
-                </div>
-
-                <Link
-                  href="/contact"
-                  onClick={(e) => e.stopPropagation()}
-                  className="flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#7040D8] text-[#111111] hover:text-white px-5 py-2.5 text-xs font-semibold transition-all shadow-md active:scale-95 shrink-0"
-                >
-                  <MailIcon size={14} />
-                  <span>Enquire</span>
-                </Link>
-              </div>
             </div>
           </div>
 

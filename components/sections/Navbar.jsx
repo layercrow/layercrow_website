@@ -164,7 +164,7 @@ export function Navbar({ onSearchClick }) {
                   <button
                     type="button"
                     onClick={onSearchClick}
-                    className="flex size-9 items-center justify-center rounded-full hover:bg-[#FAF9F6] text-[#222222] hover:text-[#7040D8] transition-colors"
+                    className="hidden lg:flex size-9 items-center justify-center rounded-full hover:bg-[#FAF9F6] text-[#222222] hover:text-[#7040D8] transition-colors"
                     aria-label="Search lamps"
                     title="Search catalog"
                   >

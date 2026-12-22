@@ -1,13 +1,14 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { SpotlightCard } from "@/components/react-bits/SpotlightCard";
 import {
   EyeIcon,
-  MailIcon,
+  WhatsAppIcon,
   LayersIcon,
 } from "@/components/icons/hugeicons";
+
+const WHATSAPP_NUMBER = "919650967292";
 
 export function ShopAllSection({ products, onQuickView }) {
   return (
@@ -28,7 +29,7 @@ export function ShopAllSection({ products, onQuickView }) {
           </h2>
           <p className="text-sm sm:text-base text-[#666666] leading-relaxed">
             Every lamp is 3D-printed upon order from renewable biopolymers.
-            Click any piece to preview it up close, or enquire directly to order.
+            Click any piece to preview it up close, or chat with us on WhatsApp to order.
           </p>
         </div>
 
@@ -85,20 +86,26 @@ export function ShopAllSection({ products, onQuickView }) {
                 </p>
               </div>
 
-              {/* Price & Enquire Action Footer */}
-              <div className="flex items-center justify-between pt-3 border-t border-[#F0EFEB] mt-auto">
+              {/* Price & WhatsApp Action Footer */}
+              <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#F0EFEB] mt-auto">
                 <span className="text-base font-bold text-[#111111]">
                   {product.formattedPrice}
                 </span>
 
-                <Link
-                  href={`/contact?lamp=${encodeURIComponent(product.name)}`}
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                    `Hi LayerCrow, I'm interested in the ${product.name} (${product.formattedPrice}).`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="flex items-center gap-1.5 rounded-lg bg-[#111111] hover:bg-[#7040D8] text-white px-3.5 py-2 text-xs font-semibold transition-all duration-300 active:scale-95"
+                  style={{ backgroundColor: "#25D366", color: "#FFFFFF" }}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all duration-200 hover:opacity-90 active:scale-95 whitespace-nowrap shadow-xs"
+                  aria-label={`Chat on WhatsApp about ${product.name}`}
                 >
-                  <MailIcon size={13} />
-                  <span>Enquire</span>
-                </Link>
+                  <WhatsAppIcon size={14} />
+                  <span>Chat with us</span>
+                </a>
               </div>
             </SpotlightCard>
           ))}
