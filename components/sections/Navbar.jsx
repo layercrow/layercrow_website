@@ -227,7 +227,39 @@ export function Navbar({ onSearchClick }) {
         aria-label="Mobile Navigation Dock"
         className="fixed bottom-5 inset-x-0 z-40 flex justify-center pointer-events-none lg:hidden px-4 pb-[env(safe-area-inset-bottom,0px)]"
       >
-        <div className="pointer-events-auto w-full max-w-sm sm:max-w-md flex items-center justify-between gap-2 rounded-full bg-black/60 backdrop-blur-2xl border border-white/15 px-2.5 py-2 shadow-[0_20px_45px_-10px_rgba(0,0,0,0.5),0_0_1px_1px_rgba(255,255,255,0.08)_inset]">
+        <div
+          style={{ position: "relative" }}
+          className="pointer-events-auto w-full max-w-sm sm:max-w-md flex items-center justify-between gap-2 rounded-full bg-black/60 backdrop-blur-2xl border border-white/15 px-2.5 py-2 shadow-[0_20px_45px_-10px_rgba(0,0,0,0.5),0_0_1px_1px_rgba(255,255,255,0.08)_inset]"
+        >
+          {/* Rooftop Snow Cap on Mobile Bottom Dock (remove after Christmas) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 360 28"
+            preserveAspectRatio="none"
+            style={{
+              position: "absolute",
+              top: "-11px",
+              left: "18px",
+              right: "18px",
+              width: "calc(100% - 36px)",
+              height: "24px",
+              pointerEvents: "none",
+              zIndex: 10,
+              filter: "drop-shadow(0 2px 3px rgba(15, 23, 42, 0.22))",
+            }}
+          >
+            <defs>
+              <linearGradient id="lc-dock-snow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="70%" stopColor="#F4F8FC" />
+                <stop offset="100%" stopColor="#DCE6F2" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0 16 C12 4, 30 3, 48 11 C62 17, 74 2, 98 6 C114 9, 122 14, 138 9 C156 3, 178 1, 198 8 C212 13, 226 4, 248 6 C266 8, 274 15, 290 10 C308 4, 326 3, 344 10 C352 13, 357 14, 360 16 C352 19, 344 15, 336 17 C328 19, 322 25, 316 19 C310 13, 298 16, 286 15 C270 14, 258 22, 248 16 C240 11, 224 15, 210 14 C196 13, 186 24, 176 17 C168 12, 152 16, 136 15 C118 14, 108 21, 98 16 C90 12, 72 16, 56 15 C42 14, 34 23, 26 17 C18 12, 8 18, 0 16 Z"
+              fill="url(#lc-dock-snow)"
+            />
+          </svg>
           {mobileDockLinks.map((item) => {
             const Icon = item.icon;
             const isActive = !item.isDownload && activeSection === item.label;
