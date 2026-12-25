@@ -20,7 +20,100 @@ export function HeroSection({ onShopClick }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 1. Minimal Centered Editorial Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+        <div className="relative text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          {/* Festive Die-Cut Merry Christmas Sticker */}
+          <style>{`
+            .lc-xmas-sticker-wrap {
+              display: flex;
+              justify-content: center;
+              margin-bottom: 1.25rem;
+              pointer-events: none;
+              user-select: none;
+              z-index: 20;
+            }
+          `}</style>
+          <div className="lc-xmas-sticker-wrap" aria-label="Merry Christmas">
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.45rem",
+                padding: "0.48rem 1rem",
+                borderRadius: "9999px",
+                background: "linear-gradient(135deg, #DC2626 0%, #991B1B 100%)",
+                border: "4px solid #FFFFFF",
+                boxShadow:
+                  "0 12px 24px -6px rgba(17, 17, 17, 0.28), 0 3px 8px rgba(17, 17, 17, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+                transform: "rotate(-6deg)",
+                color: "#FFFFFF",
+              }}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                style={{ flexShrink: 0 }}
+              >
+                <path
+                  d="M12 2L14.3 8.2L21 8.8L15.9 13.1L17.5 19.6L12 16.1L6.5 19.6L8.1 13.1L3 8.8L9.7 8.2L12 2Z"
+                  fill="#FFD54F"
+                  stroke="#FFF7D6"
+                  strokeWidth="1"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  lineHeight: 1.05,
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: "0.62rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.14em",
+                    textTransform: "uppercase",
+                    color: "#FFE082",
+                  }}
+                >
+                  Ho Ho Ho
+                </span>
+                <span
+                  style={{
+                    fontSize: "0.95rem",
+                    fontWeight: 800,
+                    letterSpacing: "-0.02em",
+                    color: "#FFFFFF",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Merry Christmas!
+                </span>
+              </div>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                style={{ flexShrink: 0 }}
+              >
+                <path
+                  d="M12 2C10.2 5.5 7 7 3.5 8C6.5 10.2 8 13.5 8.5 17C11 15 13 15 15.5 17C16 13.5 17.5 10.2 20.5 8C17 7 13.8 5.5 12 2Z"
+                  fill="#2E9B5F"
+                />
+                <circle cx="10.5" cy="14" r="2" fill="#FFD54F" />
+                <circle cx="13.5" cy="14" r="2" fill="#FFD54F" />
+                <circle cx="12" cy="11.5" r="2" fill="#FFF3B0" />
+              </svg>
+            </div>
+          </div>
+
           <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#EAE8E2] px-3.5 py-1 text-xs font-medium text-[#7040D8] shadow-2xs mb-4">
             <span className="size-1.5 rounded-full bg-[#7040D8] animate-pulse" />
             <span>3D-Printed Architectural Illumination</span>

@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import "./globals.css";
+import { ChristmasDecorations } from "@/components/ui/ChristmasDecorations";
 
 const sora = localFont({
   src: "../assets/fonts/Sora-VariableFont_wght.woff2",
@@ -27,6 +28,7 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
       >
         {children}
+        <ChristmasDecorations />
       </body>
     </html>
   );
